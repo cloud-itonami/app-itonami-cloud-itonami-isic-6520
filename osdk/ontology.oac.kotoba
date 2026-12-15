@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6520
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.reinsurancetreatygovernance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6520")
+  (:iri-base "https://itonami.cloud/ns/reinsurance-treaty-governance#")
+
+  (class :reinsurance-treaty-governance/TreatyContract
+    (:extends [:kotoba/Resource])
+    (:implements [:reinsurance-treaty-governance/DomainGovernedArtifact])
+    (:primary-key :reinsurance-treaty-governance/entityId)
+    (:required [:reinsurance-treaty-governance/entityId :reinsurance-treaty-governance/treatyCode :reinsurance-treaty-governance/cedingInsurerName :reinsurance-treaty-governance/reinsurerName :reinsurance-treaty-governance/retentionLimit :reinsurance-treaty-governance/coverageRatio :reinsurance-treaty-governance/effectiveDate])
+    (:invariant "A TreatyContractSForm must have isActive=false until both effectiveDate and expiryDate are set, and isActive cannot transition from true to")
+    (:meaning "S-form specification for treaty contract lifecycle governance"))
+
+  (class :reinsurance-treaty-governance/ClaimsRecovery
+    (:extends [:kotoba/Resource])
+    (:implements [:reinsurance-treaty-governance/DomainGovernedArtifact])
+    (:primary-key :reinsurance-treaty-governance/entityId)
+    (:required [:reinsurance-treaty-governance/entityId :reinsurance-treaty-governance/claimReference :reinsurance-treaty-governance/lossAmount :reinsurance-treaty-governance/recoveredAmount :reinsurance-treaty-governance/status :reinsurance-treaty-governance/submittedAt :reinsurance-treaty-governance/settledAt])
+    (:invariant "A ClaimsRecoverySForm status must follow the sequence pending -> in-progress -> settled|denied, and settledAt must be null unless status is")
+    (:meaning "S-form specification for claims recovery state machine"))
+
+  (class :reinsurance-treaty-governance/RiskTransferEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:reinsurance-treaty-governance/DomainGovernedArtifact])
+    (:primary-key :reinsurance-treaty-governance/entityId)
+    (:required [:reinsurance-treaty-governance/entityId :reinsurance-treaty-governance/policyNumber :reinsurance-treaty-governance/riskExposure :reinsurance-treaty-governance/transferTimestamp :reinsurance-treaty-governance/isFacultative :reinsurance-treaty-governance/governorPhase])
+    (:invariant "A ReinsuranceGovernorSForm must have isRunning=true when currentPhase is non-null, and checkpointId must be present before any phase transit")
+    (:meaning "S-form specification for governor superstep loop integrity"))
+
+  (class :reinsurance-treaty-governance/ReinsuranceGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:reinsurance-treaty-governance/DomainGovernedArtifact])
+    (:primary-key :reinsurance-treaty-governance/entityId)
+    (:required [:reinsurance-treaty-governance/entityId :reinsurance-treaty-governance/profileId :reinsurance-treaty-governance/currentPhase :reinsurance-treaty-governance/checkpointId :reinsurance-treaty-governance/lastRunAt :reinsurance-treaty-governance/isRunning :reinsurance-treaty-governance/interruptCount])
+    (:invariant "A PhysicsEvidenceSForm confidenceScore must be in [0.0, 1.0], and measuredAt must precede any verification timestamp.")
+    (:meaning "S-form specification for physics measurement validation"))
+
+  (class :reinsurance-treaty-governance/PhysicsEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:reinsurance-treaty-governance/DomainGovernedArtifact])
+    (:primary-key :reinsurance-treaty-governance/entityId)
+    (:required [:reinsurance-treaty-governance/entityId :reinsurance-treaty-governance/measurementType :reinsurance-treaty-governance/measuredValue :reinsurance-treaty-governance/unitOfMeasure :reinsurance-treaty-governance/confidenceScore :reinsurance-treaty-governance/measuredAt :reinsurance-treaty-governance/sourceScript])
+    (:invariant "A TreatyLlmSessionSForm requiresHumanReview must be true when outputSummary contains settlement recommendations, and completedAt must be nul")
+    (:meaning "S-form specification for LLM session audit trail"))
+
+  (class :reinsurance-treaty-governance/TreatyLlmSession
+    (:extends [:kotoba/Resource])
+    (:implements [:reinsurance-treaty-governance/DomainGovernedArtifact])
+    (:primary-key :reinsurance-treaty-governance/entityId)
+    (:required [:reinsurance-treaty-governance/entityId :reinsurance-treaty-governance/sessionPurpose :reinsurance-treaty-governance/modelIdentifier :reinsurance-treaty-governance/startedAt :reinsurance-treaty-governance/completedAt :reinsurance-treaty-governance/outputSummary :reinsurance-treaty-governance/requiresHumanReview])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An LLM-driven session for treaty analysis and claims processing, using the treatyllm.cljk module to interpret treaty terms and generate settlement recommendations."))
+
+  (relation :reinsurance-treaty-governance/treatyCoversClaims
+    (:from :reinsurance-treaty-governance/TreatyContract)
+    (:to :reinsurance-treaty-governance/ClaimsRecovery)
+    (:foreign-key :reinsurance-treaty-governance/entityId))
+
+  (relation :reinsurance-treaty-governance/treatyGovernsRiskTransfer
+    (:from :reinsurance-treaty-governance/TreatyContract)
+    (:to :reinsurance-treaty-governance/RiskTransferEvent)
+    (:foreign-key :reinsurance-treaty-governance/entityId))
+
+  (relation :reinsurance-treaty-governance/governorOrchestratesSession
+    (:from :reinsurance-treaty-governance/ReinsuranceGovernor)
+    (:to :reinsurance-treaty-governance/TreatyLlmSession)
+    (:foreign-key :reinsurance-treaty-governance/entityId))
+
+  (relation :reinsurance-treaty-governance/claimsRequireEvidence
+    (:from :reinsurance-treaty-governance/ClaimsRecovery)
+    (:to :reinsurance-treaty-governance/PhysicsEvidence)
+    (:foreign-key :reinsurance-treaty-governance/entityId))
+
+  (relation :reinsurance-treaty-governance/riskTransferTriggersGovernor
+    (:from :reinsurance-treaty-governance/RiskTransferEvent)
+    (:to :reinsurance-treaty-governance/ReinsuranceGovernor)
+    (:foreign-key :reinsurance-treaty-governance/entityId))
+
+  (action :reinsurance-treaty-governance/activate-treaty-contract
+    (:target :reinsurance-treaty-governance/TreatyContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a treaty contract, setting isActive to true and validating that effective and expiry dates are consistent."))
+
+  (action :reinsurance-treaty-governance/submit-claims-recovery
+    (:target :reinsurance-treaty-governance/ClaimsRecovery)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new claims recovery against a treaty, setting status to pending and recording the submission timestamp."))
+
+  (action :reinsurance-treaty-governance/advance-governor-phase
+    (:target :reinsurance-treaty-governance/ReinsuranceGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances the governor to the next superstep phase, updating currentPhase and recording the run timestamp."))
+
+  (action :reinsurance-treaty-governance/verify-physics-evidence
+    (:target :reinsurance-treaty-governance/PhysicsEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a physics evidence record as verified by confirming the confidence score exceeds the governance threshold."))
+
+  (action :reinsurance-treaty-governance/complete-treaty-llm-session
+    (:target :reinsurance-treaty-governance/TreatyLlmSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Completes an LLM session by setting completedAt, capturing the output summary, and determining whether human review is required."))
+
+  (action :reinsurance-treaty-governance/settle-claims-recovery
+    (:target :reinsurance-treaty-governance/ClaimsRecovery)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Settles a claims recovery by recording the recovered amount, setting status to settled, and marking the settlement timestamp."))
+
+)
