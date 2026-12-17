@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ClaimsRecovery } from './ClaimsRecovery.js';
+import type { Isic6520SchemeEntry } from './Isic6520SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PhysicsEvidence {
+export namespace Isic6520Receipt {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'measuredAt'
-    | 'measuredValue'
-    | 'measurementType'
-    | 'sourceScript'
-    | 'unitOfMeasure'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly supportingClaim: $SingleLinkAccessor<ClaimsRecovery>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6520SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace PhysicsEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +70,39 @@ export namespace PhysicsEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measuredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'ReceiptId'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly measurementType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceScript'
+     *   display name: 'RootCid'
      */
-    readonly sourceScript: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitOfMeasure'
+     *   display name: 'SchemeEntryId'
      */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace PhysicsEvidence {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PhysicsEvidence, PhysicsEvidence.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6520Receipt, Isic6520Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsEvidence.Props = keyof PhysicsEvidence.Props,
-  > = $Osdk.Instance<PhysicsEvidence, OPTIONS, K>;
+    K extends keyof Isic6520Receipt.Props = keyof Isic6520Receipt.Props,
+  > = $Osdk.Instance<Isic6520Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsEvidence.Props = keyof PhysicsEvidence.Props,
+    K extends keyof Isic6520Receipt.Props = keyof Isic6520Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PhysicsEvidence extends $ObjectTypeDefinition {
+export interface Isic6520Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PhysicsEvidence';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6520Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PhysicsEvidence.ObjectSet;
-    props: PhysicsEvidence.Props;
-    linksType: PhysicsEvidence.Links;
-    strictProps: PhysicsEvidence.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PhysicsEvidence';
-    description: 'A physics-based measurement record produced by the physai_measure.py script, providing scientific evidence for claims validation and risk assessment.';
-    displayName: 'Physics Evidence';
+    objectSet: Isic6520Receipt.ObjectSet;
+    props: Isic6520Receipt.Props;
+    linksType: Isic6520Receipt.Links;
+    strictProps: Isic6520Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6520Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6520.';
+    displayName: 'ISIC-6520 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface PhysicsEvidence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportingClaim: $ObjectMetadata.Link<ClaimsRecovery, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic6520SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface PhysicsEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +205,39 @@ export interface PhysicsEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'ReceiptId'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementType'
+       *   display name: 'RepositoryAnchorId'
        */
-      measurementType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceScript'
+       *   display name: 'RootCid'
        */
-      sourceScript: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitOfMeasure'
+       *   display name: 'SchemeEntryId'
        */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface PhysicsEvidence extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PhysicsEvidence';
+    rid: 'ri.Isic6520Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PhysicsEvidence = {
+export const Isic6520Receipt = {
   type: 'object',
-  apiName: 'PhysicsEvidence',
+  apiName: 'Isic6520Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PhysicsEvidence',
+    rid: 'ri.Isic6520Receipt',
   },
-} satisfies PhysicsEvidence & { internalDoNotUseMetadata: { rid: string } } as PhysicsEvidence;
+} satisfies Isic6520Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6520Receipt;

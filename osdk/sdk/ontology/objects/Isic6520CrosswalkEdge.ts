@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TreatyContract } from './TreatyContract.js';
-import type { ReinsuranceGovernor } from './ReinsuranceGovernor.js';
+import type { Isic6520ConceptNode } from './Isic6520ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RiskTransferEvent {
+export namespace Isic6520CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorPhase'
-    | 'isFacultative'
-    | 'policyNumber'
-    | 'riskExposure'
-    | 'transferTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governorRuns: ReinsuranceGovernor.ObjectSet;
-    readonly treatyContract: $SingleLinkAccessor<TreatyContract>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6520ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace RiskTransferEvent {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace RiskTransferEvent {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorPhase'
+     *   display name: 'MappingRelation'
      */
-    readonly governorPhase: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFacultative'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFacultative: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly policyNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskExposure'
+     *   display name: 'TargetConceptCode'
      */
-    readonly riskExposure: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransferTimestamp'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly transferTimestamp: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace RiskTransferEvent {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RiskTransferEvent, RiskTransferEvent.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6520CrosswalkEdge, Isic6520CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RiskTransferEvent.Props = keyof RiskTransferEvent.Props,
-  > = $Osdk.Instance<RiskTransferEvent, OPTIONS, K>;
+    K extends keyof Isic6520CrosswalkEdge.Props = keyof Isic6520CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6520CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RiskTransferEvent.Props = keyof RiskTransferEvent.Props,
+    K extends keyof Isic6520CrosswalkEdge.Props = keyof Isic6520CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RiskTransferEvent extends $ObjectTypeDefinition {
+export interface Isic6520CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RiskTransferEvent';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6520CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RiskTransferEvent.ObjectSet;
-    props: RiskTransferEvent.Props;
-    linksType: RiskTransferEvent.Links;
-    strictProps: RiskTransferEvent.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RiskTransferEvent';
-    description: 'An individual risk-transfer event within a treaty, recording the movement of risk exposure from the ceding insurer to the reinsurer for a specific policy or portfolio.';
-    displayName: 'Risk Transfer Event';
+    objectSet: Isic6520CrosswalkEdge.ObjectSet;
+    props: Isic6520CrosswalkEdge.Props;
+    linksType: Isic6520CrosswalkEdge.Links;
+    strictProps: Isic6520CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6520CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6520 concepts to external registries.';
+    displayName: 'ISIC-6520 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface RiskTransferEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governorRuns: $ObjectMetadata.Link<ReinsuranceGovernor, true>;
-      treatyContract: $ObjectMetadata.Link<TreatyContract, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic6520ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface RiskTransferEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface RiskTransferEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorPhase'
+       *   display name: 'MappingRelation'
        */
-      governorPhase: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFacultative'
+       *   display name: 'OntologyVerificationState'
        */
-      isFacultative: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      policyNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskExposure'
+       *   display name: 'TargetConceptCode'
        */
-      riskExposure: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransferTimestamp'
+       *   display name: 'TargetSchemeCode'
        */
-      transferTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface RiskTransferEvent extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RiskTransferEvent';
+    rid: 'ri.Isic6520CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RiskTransferEvent = {
+export const Isic6520CrosswalkEdge = {
   type: 'object',
-  apiName: 'RiskTransferEvent',
+  apiName: 'Isic6520CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RiskTransferEvent',
+    rid: 'ri.Isic6520CrosswalkEdge',
   },
-} satisfies RiskTransferEvent & { internalDoNotUseMetadata: { rid: string } } as RiskTransferEvent;
+} satisfies Isic6520CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6520CrosswalkEdge;
